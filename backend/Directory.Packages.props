@@ -11,7 +11,7 @@
     <ItemGroup>
         <!-- Analyzers (all projects, via Directory.Build.props). Pinned to the version
            SonarCloud itself runs — see the comment there. -->
-        <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
+        <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" />
     </ItemGroup>
 
     <ItemGroup>
