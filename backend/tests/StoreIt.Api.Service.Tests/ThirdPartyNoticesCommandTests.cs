@@ -72,9 +72,8 @@ public sealed class ThirdPartyNoticesCommandTests : IDisposable
             ["Acme.FileLicensed", "Acme.Legacy", "Npgsql"],
             components.Select(c => c.Name)
         );
-        Assert.DoesNotContain(
-            components,
-            c => c.Name.StartsWith("StoreIt", StringComparison.Ordinal)
+        Assert.DoesNotContain(components, c =>
+            c.Name.StartsWith("StoreIt", StringComparison.Ordinal)
         );
 
         var npgsql = components.Single(c => c.Name == "Npgsql");

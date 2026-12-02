@@ -58,17 +58,14 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 builder.Services.AddHealthChecks();
-builder.Services.AddOpenApi(
-    "v1",
-    options =>
-    {
-        options.AddSchemaTransformer<NumericSchemaTransformer>();
-        options.AddSchemaTransformer<EnumSchemaTransformer>();
-        options.AddOperationTransformer<RouteIdFormatTransformer>();
-        // SPEC-003: publish the BFF session security scheme + CSRF header contract.
-        options.AddDocumentTransformer<SecuritySchemeTransformer>();
-    }
-);
+builder.Services.AddOpenApi("v1", options =>
+{
+    options.AddSchemaTransformer<NumericSchemaTransformer>();
+    options.AddSchemaTransformer<EnumSchemaTransformer>();
+    options.AddOperationTransformer<RouteIdFormatTransformer>();
+    // SPEC-003: publish the BFF session security scheme + CSRF header contract.
+    options.AddDocumentTransformer<SecuritySchemeTransformer>();
+});
 
 var app = builder.Build();
 

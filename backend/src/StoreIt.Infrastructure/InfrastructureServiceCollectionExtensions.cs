@@ -25,10 +25,9 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddDbContext<StoreItDbContext>(
             (serviceProvider, options) =>
             {
-                var connectionString =
-                    serviceProvider
-                        .GetRequiredService<IConfiguration>()
-                        .GetConnectionString("storeit")
+                var connectionString = serviceProvider
+                    .GetRequiredService<IConfiguration>()
+                    .GetConnectionString("storeit")
                     ?? throw new InvalidOperationException(
                         "The 'storeit' connection string is not configured. Set the "
                             + "ConnectionStrings__storeit environment variable (12-factor); "

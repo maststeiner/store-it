@@ -20,8 +20,7 @@ public sealed class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<Sto
         // `database update`) require the full connection string — incl. its password — via
         // the `ConnectionStrings__storeit` environment variable (set it in your shell or
         // CI secrets before running EF commands that target a real database).
-        var connectionString =
-            Environment.GetEnvironmentVariable("ConnectionStrings__storeit")
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__storeit")
             ?? throw new InvalidOperationException(
                 "Set ConnectionStrings__storeit for design-time EF operations."
             );
