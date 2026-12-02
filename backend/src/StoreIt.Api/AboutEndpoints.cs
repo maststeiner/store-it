@@ -14,10 +14,8 @@ public static class AboutEndpoints
         app.MapGroup("/api/v1/about")
             .WithTags("About")
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .MapGet(
-                "/",
-                Ok<AboutResponse> (IAboutInformation about) =>
-                    TypedResults.Ok(AboutResponse.From(about))
+            .MapGet("/", Ok<AboutResponse> (IAboutInformation about) =>
+                TypedResults.Ok(AboutResponse.From(about))
             )
             .WithName("getAbout");
 

@@ -74,35 +74,30 @@ public static class AuthenticationSetup
                 // is unaffected by this default.
                 options.DefaultChallengeScheme = CookieScheme;
             })
-            .AddCookie(
-                CookieScheme,
-                options =>
-                {
-                    options.Cookie.HttpOnly = true;
-                    options.Cookie.SameSite = SameSiteMode.Lax;
-                    // Relax to SameAsRequest in Development so the cookie is sent over
-                    // http://localhost. In all other environments the cookie stays Secure.
-                    options.Cookie.SecurePolicy = env.IsDevelopment()
-                        ? CookieSecurePolicy.SameAsRequest
-                        : CookieSecurePolicy.Always;
-                    // Session lifetime. A sign-in without "stay signed in" (the default) is
-                    // a browser-session cookie: no Expires attribute, gone when the browser
-                    // closes. With IsPersistent (the opt-in on the sign-in page) the cookie
-                    // carries the ticket expiry and survives a browser restart. Either way
-                    // the ticket slides on use and is capped by SessionAbsoluteLifetime.
-                    options.ExpireTimeSpan = SessionSlidingExpiration;
-                    options.SlidingExpiration = true;
-                    options.Events.OnSigningIn = StampSignedInAt;
-                    options.Events.OnValidatePrincipal = RejectWhenPastAbsoluteLifetime;
-                    // It's an API, not an MVC app: never redirect to a login/denied page.
-                    options.Events.OnRedirectToLogin = ReturnStatus(
-                        StatusCodes.Status401Unauthorized
-                    );
-                    options.Events.OnRedirectToAccessDenied = ReturnStatus(
-                        StatusCodes.Status403Forbidden
-                    );
-                }
-            );
+            .AddCookie(CookieScheme, options =>
+            {
+                options.Cookie.HttpOnly = true;
+                options.Cookie.SameSite = SameSiteMode.Lax;
+                // Relax to SameAsRequest in Development so the cookie is sent over
+                // http://localhost. In all other environments the cookie stays Secure.
+                options.Cookie.SecurePolicy = env.IsDevelopment()
+                    ? CookieSecurePolicy.SameAsRequest
+                    : CookieSecurePolicy.Always;
+                // Session lifetime. A sign-in without "stay signed in" (the default) is
+                // a browser-session cookie: no Expires attribute, gone when the browser
+                // closes. With IsPersistent (the opt-in on the sign-in page) the cookie
+                // carries the ticket expiry and survives a browser restart. Either way
+                // the ticket slides on use and is capped by SessionAbsoluteLifetime.
+                options.ExpireTimeSpan = SessionSlidingExpiration;
+                options.SlidingExpiration = true;
+                options.Events.OnSigningIn = StampSignedInAt;
+                options.Events.OnValidatePrincipal = RejectWhenPastAbsoluteLifetime;
+                // It's an API, not an MVC app: never redirect to a login/denied page.
+                options.Events.OnRedirectToLogin = ReturnStatus(StatusCodes.Status401Unauthorized);
+                options.Events.OnRedirectToAccessDenied = ReturnStatus(
+                    StatusCodes.Status403Forbidden
+                );
+            });
 
         // The cookie handler measures ticket expiry and sliding renewal with its own clock
         // (TimeProvider.System unless told otherwise). Hand it the application's TimeProvider
@@ -120,23 +115,15 @@ public static class AuthenticationSetup
         // and returns 400 for unconfigured providers.
         if (IsProviderConfigured(configuration, MicrosoftScheme))
         {
-            builder.AddOpenIdConnect(
-                MicrosoftScheme,
-                options =>
-                    ConfigureOidc(
-                        options,
-                        configuration.GetSection("Authentication:Microsoft"),
-                        env
-                    )
+            builder.AddOpenIdConnect(MicrosoftScheme, options =>
+                ConfigureOidc(options, configuration.GetSection("Authentication:Microsoft"), env)
             );
         }
 
         if (IsProviderConfigured(configuration, GoogleScheme))
         {
-            builder.AddOpenIdConnect(
-                GoogleScheme,
-                options =>
-                    ConfigureOidc(options, configuration.GetSection("Authentication:Google"), env)
+            builder.AddOpenIdConnect(GoogleScheme, options =>
+                ConfigureOidc(options, configuration.GetSection("Authentication:Google"), env)
             );
         }
 
@@ -147,9 +134,8 @@ public static class AuthenticationSetup
             .AddAuthorizationBuilder()
             .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
             // SPEC-008 D2: the operator policy — authenticated AND on the e-mail allowlist.
-            .AddPolicy(
-                AdminAccess.PolicyName,
-                policy => policy.RequireAuthenticatedUser().AddRequirements(new AdminRequirement())
+            .AddPolicy(AdminAccess.PolicyName, policy =>
+                policy.RequireAuthenticatedUser().AddRequirements(new AdminRequirement())
             );
         services.Configure<AdminOptions>(configuration.GetSection(AdminOptions.SectionName));
         services.AddSingleton<IAuthorizationHandler, AdminRequirementHandler>();
@@ -197,8 +183,7 @@ public static class AuthenticationSetup
             var provision =
                 ctx.HttpContext.RequestServices.GetRequiredService<ProvisionUserUseCase>();
             var principal = ctx.Principal!;
-            var subject =
-                principal.FindFirstValue(ClaimTypes.NameIdentifier)
+            var subject = principal.FindFirstValue(ClaimTypes.NameIdentifier)
                 ?? principal.FindFirstValue("sub");
             if (subject is null)
             {
@@ -206,8 +191,7 @@ public static class AuthenticationSetup
                 return;
             }
 
-            var issuer =
-                principal.FindFirstValue("iss")
+            var issuer = principal.FindFirstValue("iss")
                 ?? (string.IsNullOrEmpty(options.Authority) ? null : options.Authority);
             if (issuer is null)
             {

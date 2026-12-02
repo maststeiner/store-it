@@ -121,18 +121,16 @@ public sealed class ForwardedHeadersFixture : WebApplicationFactory<Program>, IA
             // Configure (not PostConfigure): it must run before the handler's own
             // post-configuration, which only creates a metadata-fetching manager when
             // none is set yet.
-            services.Configure<OpenIdConnectOptions>(
-                AuthenticationSetup.GoogleScheme,
-                options =>
-                    options.ConfigurationManager =
-                        new StaticConfigurationManager<OpenIdConnectConfiguration>(
-                            new OpenIdConnectConfiguration
-                            {
-                                Issuer = "https://login.test.local",
-                                AuthorizationEndpoint = "https://login.test.local/authorize",
-                                TokenEndpoint = "https://login.test.local/token",
-                            }
-                        )
+            services.Configure<OpenIdConnectOptions>(AuthenticationSetup.GoogleScheme, options =>
+                options.ConfigurationManager =
+                    new StaticConfigurationManager<OpenIdConnectConfiguration>(
+                        new OpenIdConnectConfiguration
+                        {
+                            Issuer = "https://login.test.local",
+                            AuthorizationEndpoint = "https://login.test.local/authorize",
+                            TokenEndpoint = "https://login.test.local/token",
+                        }
+                    )
             );
         });
     }

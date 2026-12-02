@@ -42,8 +42,7 @@ public sealed class ProvisionUserUseCase(IUserRepository repository, TimeProvide
         catch (UserAlreadyExistsException)
         {
             // A concurrent first-login won the race; reload the winner and refresh its profile.
-            var winner =
-                await repository.GetBySubjectAsync(issuer, subject, cancellationToken)
+            var winner = await repository.GetBySubjectAsync(issuer, subject, cancellationToken)
                 ?? throw new InvalidOperationException(
                     "UserAlreadyExistsException was raised but the user cannot be found afterwards."
                 );
@@ -76,8 +75,7 @@ public sealed class DeleteAccountUseCase(IUserRepository repository, ICurrentUse
 {
     public Task ExecuteAsync(CancellationToken cancellationToken)
     {
-        var userId =
-            currentUser.UserId
+        var userId = currentUser.UserId
             ?? throw new InvalidOperationException(
                 "DeleteAccountUseCase requires an authenticated user."
             );

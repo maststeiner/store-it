@@ -147,9 +147,8 @@ public class DevLoginTests(DevLoginFixture factory) : IClassFixture<DevLoginFixt
 
         // The session cookie is HttpOnly and Lax (SPEC-003); Development relaxes only Secure.
         Assert.True(loginResponse.Headers.TryGetValues("Set-Cookie", out var setCookies));
-        var session = Assert.Single(
-            setCookies,
-            c => c.StartsWith(".AspNetCore.Cookies=", StringComparison.Ordinal)
+        var session = Assert.Single(setCookies, c =>
+            c.StartsWith(".AspNetCore.Cookies=", StringComparison.Ordinal)
         );
         Assert.Contains("httponly", session, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("samesite=lax", session, StringComparison.OrdinalIgnoreCase);
@@ -282,9 +281,8 @@ public class DevLoginTests(DevLoginFixture factory) : IClassFixture<DevLoginFixt
     private static string SessionCookie(HttpResponseMessage response)
     {
         Assert.True(response.Headers.TryGetValues("Set-Cookie", out var cookies));
-        return Assert.Single(
-            cookies,
-            c => c.StartsWith(".AspNetCore.Cookies=", StringComparison.Ordinal)
+        return Assert.Single(cookies, c =>
+            c.StartsWith(".AspNetCore.Cookies=", StringComparison.Ordinal)
         );
     }
 

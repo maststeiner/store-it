@@ -107,8 +107,7 @@ public sealed class CreateStorageUseCase(
         // here. Guard defensively rather than persist an ownerless storage.
         // NOTE: the wording avoids a parenthesis plus trailing semicolon — that shape made
         // Sonar S125 misread this prose as commented-out code.
-        var ownerId =
-            currentUser.UserId
+        var ownerId = currentUser.UserId
             ?? throw new InvalidOperationException(
                 "Cannot create a storage without an authenticated user."
             );
