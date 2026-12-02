@@ -8,7 +8,7 @@
 
 | Layer | Technology | Notes |
 |-------|------------|-------|
-| Backend | .NET 10 LTS (C#), API-first REST | LTS support until Nov 2028; layering per [ADR-001](../architecture/ADR-001-monorepo-layering.md) |
+| Backend | .NET 11 (C#), API-first REST | STS release (moved from .NET 10 LTS in Dec 2026); the next move is .NET 12 LTS; layering per [ADR-001](../architecture/ADR-001-monorepo-layering.md) |
 | Frontend | Angular (TypeScript) | Node 22 LTS toolchain; thin client, server owns the rules ([ADR-002](../architecture/ADR-002-api-first.md)) |
 | Mobile | iPhone app (planned) | Consumes the same API |
 | Persistence | PostgreSQL via EF Core | [ADR-003](../architecture/ADR-003-persistence.md) |

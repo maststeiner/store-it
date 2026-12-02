@@ -35,20 +35,15 @@
       "labels": ["dependencies", "major-update"]
     },
     {
-      "description": "Microsoft.OpenApi 3.x is coupled to ASP.NET Core 11 (the AspNetCore.OpenApi 10 source generator breaks against it on .NET 10); hold at 2.x until the .NET 11 move — tech-debt #62",
-      "matchPackageNames": ["Microsoft.OpenApi"],
-      "allowedVersions": "<3.0.0"
-    },
-    {
       "description": "TypeScript 7 is not supported by Angular 22; hold at 6.x until an Angular release supports it — tech-debt #63",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7.0.0"
     },
     {
-      "description": "The .NET base images must match the TargetFramework (net10.0): the OpenAPI build step runs the API on the SDK image's runtime, and aspnet must ship the app's framework. The 'dotnet monorepo' bump to 11 (68cf5fd, 2026-09-09) broke every image build until the first release (v0.1.0) exposed it. Hold both at 10.x until the .NET 11 move — tech-debt #62",
+      "description": "The .NET base images must match the TargetFramework (net11.0): the OpenAPI build step runs the API on the SDK image's runtime, and aspnet must ship the app's framework. The 'dotnet monorepo' bump to 11 (68cf5fd, 2026-09-09) broke every image build until the first release (v0.1.0) exposed it, because Renovate bumps the images but not the TargetFramework. Hold both at 11.x; a new major is a manual move together with the csproj files (as done for .NET 11, tech-debt #62).",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["mcr.microsoft.com/dotnet/sdk", "mcr.microsoft.com/dotnet/aspnet"],
-      "allowedVersions": "<11.0"
+      "allowedVersions": "<12.0"
     }
   ]
 }

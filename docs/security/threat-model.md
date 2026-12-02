@@ -7,7 +7,7 @@
 This is a living risk register. Its purpose is not to list tools, but to name the
 risks store-it must cover — and make explicit **which control addresses which risk**
 and **which risks nothing covers yet**. store-it is a public GitHub repository
-(.NET 10 API + Angular client + PostgreSQL, deployed via GitHub Actions).
+(.NET 11 API + Angular client + PostgreSQL, deployed via GitHub Actions).
 
 **Likelihood / Impact:** L / M / H. **Status:** ✅ mitigated · 🟡 partial · ⚪ accepted/deferred.
 

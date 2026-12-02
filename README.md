@@ -40,7 +40,7 @@ checklist in `docs/SETUP.md`.
 
 Starts PostgreSQL (Podman), applies migrations, and launches the backend API
 (http://localhost:5000) and the Angular frontend (http://localhost:4200).
-Ctrl+C tears everything down. Prerequisites: `podman`, .NET 10 SDK, Node 22.
+Ctrl+C tears everything down. Prerequisites: `podman`, .NET 11 SDK, Node 22.
 
 ### …or everything in containers
 
