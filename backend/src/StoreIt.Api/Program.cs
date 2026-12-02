@@ -60,6 +60,9 @@ builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi("v1", options =>
 {
+    // Pinned to 3.1, matching the committed contract (see OpenApiGenerateDocumentsOptions in
+    // the csproj): ASP.NET Core 11 would otherwise serve /openapi/v1.json as OpenAPI 3.2.
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
     options.AddSchemaTransformer<NumericSchemaTransformer>();
     options.AddSchemaTransformer<EnumSchemaTransformer>();
     options.AddOperationTransformer<RouteIdFormatTransformer>();

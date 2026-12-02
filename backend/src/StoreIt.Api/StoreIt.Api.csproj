@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <!-- SPEC-009 D1: the Dockerfile stamps InformationalVersion with "<tag>+<sha>". Without
@@ -39,5 +39,9 @@
         <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../openapi</OpenApiDocumentsDirectory>
         <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
         <OpenApiGenerateDocumentsOnBuild>true</OpenApiGenerateDocumentsOnBuild>
+        <!-- Pinned to OpenAPI 3.1: the .NET 11 build-time generator emits 3.2 by default, which
+           the typed-client generator (ng-openapi-gen, SPEC-002) rejects. Raising this is a
+           contract change (ADR-006). -->
+        <OpenApiGenerateDocumentsOptions>--openapi-version OpenApi3_1</OpenApiGenerateDocumentsOptions>
     </PropertyGroup>
 </Project>
